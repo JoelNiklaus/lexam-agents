@@ -1,0 +1,21 @@
+benchmark: joelniklaus/LEXam-hard
+revision: 003e08062e24319b6d8835712b15278d6ebccbd7
+split: test
+questions: 518
+model: Qwen/Qwen3.8-27B
+provider: Novita
+replacement_provider_2026_11_28: DeepInfra
+main_reasoning_effort: medium
+attempt_limit_seconds: 7200
+attempts_per_question: 1
+main_conditions: [none, entscheidsuche, OpenCaseLaw]
+direct_conditions: [none]
+harnesses:
+  opencode: '1.18.13'
+  hermes: 'v2026.9.24'
+  mini: '2.4.6'
+  deerflow: 'v2.1.0'
+  mike: 'v2.0.0'
+judge: deepseek-ai/DeepSeek-V4.1-Flash
+gradings_per_answer: 3
+bootstrap: {resamples: 10000, seed: 0, interval: 0.95}
