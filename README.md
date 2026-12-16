@@ -56,7 +56,7 @@ OpenCaseLaw is a live service. Its corpus refreshes nightly. Its tool descriptio
 
 ## Citation
 
-Joel Niklaus and Jonas Hertner (2026). [The legal database matters more than the agent harness](https://huggingface.co/blog/joelniklaus/lexam-agents). Cite the [LEXam-hard selection](https://huggingface.co/datasets/joelniklaus/LEXam-hard#licence-and-citation) and [Fan et al., LEXam](https://arxiv.org/abs/2505.12864) for the underlying benchmark.
+Joel Niklaus and Jonas Hertner (2026). [The legal database matters more than the agent harness](https://huggingface.co/blog/joelniklaus/lexam-hard-agents). Cite the [LEXam-hard selection](https://huggingface.co/datasets/joelniklaus/LEXam-hard#licence-and-citation) and [Fan et al., LEXam](https://arxiv.org/abs/2505.12864) for the underlying benchmark.
 
 ## Licence
 
