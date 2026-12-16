@@ -1,6 +1,6 @@
 # Comparing five agent harnesses on LEXam-hard
 
-Giving agents access to Swiss law changed their scores more than switching harnesses. Here you can recompute the main comparisons and draw all five figures from the [numeric results](https://huggingface.co/datasets/joelniklaus/lexam-agents). No model calls, GPU or legal server required.
+Giving agents access to Swiss law changed their scores more than switching harnesses. Here you can recompute the main comparisons and draw all five figures from the [numeric results](https://huggingface.co/datasets/joelniklaus/lexam-hard-agents). No model calls, GPU or legal server required.
 
 The table shows mean judge scores out of 100 on the same 518 questions, with the exam year in the prompt. The direct call had no tools.
 
@@ -18,13 +18,13 @@ The table shows mean judge scores out of 100 on the same 518 questions, with the
 Use Python 3.12, [uv](https://docs.astral.sh/uv/), Git and curl. In a new directory:
 
 ```bash
-git clone https://github.com/JoelNiklaus/lexam-agents.git
-cd lexam-agents
+git clone https://github.com/JoelNiklaus/lexam-hard-agents.git
+cd lexam-hard-agents
 uv venv --python 3.12
 uv pip install -r requirements.txt
 mkdir -p data
 for file in dated.parquet undated.parquet october.parquet reform_tasks.txt usage.json reruns.json; do
-  curl -fsSL "https://huggingface.co/datasets/joelniklaus/lexam-agents/resolve/main/$file" -o "data/$file" || exit 1
+  curl -fsSL "https://huggingface.co/datasets/joelniklaus/lexam-hard-agents/resolve/main/$file" -o "data/$file" || exit 1
 done
 sha256sum -c SHA256SUMS
 ```
