@@ -40,6 +40,18 @@ common="--dated data/dated.parquet --undated data/undated.parquet --reform-tasks
 
 Read `build/numbers.md` for cell scores, paired intervals, token counts, judge disagreement and the effect of replacements. `build/scores.json` contains the computed statistics. `build/` also contains `headline.png`, `tokens.png`, `tooluse.png`, `servers.png` and `date.png`. Rounding the displayed means before subtraction can change a difference by 0.1 points.
 
+## Reproduce the jurisdiction tables
+
+After the commands above, download the `jurisdiction` and `course` labels from the LEXam-hard revision pinned in `configs/study.yaml`. Both tables use the main dated runs (no `@oct`), including `mini` and `mini-ocl`. Only the matched comparisons of legal sources and exam-year prompts use the earlier mini-swe-agent pair. The task key is `lexam-openquestion-` plus the first 12 hex characters of SHA-256 of the UTF-8 LEXam `id`. We draw 10,000 paired bootstrap samples within each group, seed 0. Results use unrounded means. The two international courses are subsets, not additional tasks.
+
+Read `build/jurisdiction.md` for the two tables in Appendix D.
+
+```bash
+curl -fsSL 'https://huggingface.co/datasets/joelniklaus/LEXam-hard/resolve/003e08062e24319b6d8835712b15278d6ebccbd7/data/test-00000-of-00001.parquet' -o data/lexam-hard.parquet || exit 1
+printf '%s  %s\n' '548c96b5e25aa862534a70da4cc36aa071148d69681e6658d409fc2c83c014db' data/lexam-hard.parquet | sha256sum -c - || exit 1
+.venv/bin/python -m scripts.jurisdiction --dated data/dated.parquet --benchmark data/lexam-hard.parquet > build/jurisdiction.md
+```
+
 ## Which runs go into the table?
 
 [Study settings](configs/study.yaml) records the model, versions and conditions. It describes the experiment, not a job launcher. In `dated.parquet`, select the harness name alone, then append `-es` or `-ocl`. `mini` stands for mini-swe-agent. The date and legal-source comparisons use the matched October mini-swe-agent rows (`@oct`), not its November reruns. Their no-server and OpenCaseLaw means are 26.7 and 42.4. See [run definitions](scripts/lexam_blog_data.py) for all pairs.
